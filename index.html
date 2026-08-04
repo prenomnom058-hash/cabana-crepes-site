@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cabana Crêpes — Kiosque au bord du lac, Morges</title>
+<link rel="canonical" href="https://cabana-crepes.vercel.app/">
 <link rel="icon" type="image/png" href="assets/logo.png">
 <meta property="og:title" content="Cabana Crêpes — Morges">
 <meta property="og:description" content="Crêpes fraîches et glace artisanale sur les rives du lac Léman, Place du Casino, Morges.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cabana-crepes.vercel.app/">
 <meta property="og:image" content="assets/logo.png">
+<meta property="og:locale" content="fr_CH">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="Crêpes fraîches et glace artisanale sur les rives du lac Léman, Place du Casino, Morges. Soirées bachata en partenariat avec Franco Salsa.">
 <script type="application/ld+json">
@@ -32,9 +34,9 @@
     "longitude": 6.500030
   },
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "12:00", "closes": "22:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "22:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "22:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "12:00", "closes": "22:00", "validFrom": "2026-03-01", "validThrough": "2026-10-31" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "22:00", "validFrom": "2026-03-01", "validThrough": "2026-10-31" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "22:00", "validFrom": "2026-03-01", "validThrough": "2026-10-31" }
   ],
   "url": "https://cabana-crepes.vercel.app/",
   "sameAs": [
@@ -43,6 +45,7 @@
   ]
 }
 </script>
+<!-- Fermé de novembre à février : validFrom/validThrough ci-dessus à reporter d'un an à chaque nouvelle saison (mars-octobre). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -90,6 +93,13 @@
   img{max-width:100%;display:block;}
   .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
   :focus-visible{outline:3px solid var(--papaya); outline-offset:3px;}
+  .skip-link{
+    position:absolute; top:-100px; left:12px; z-index:100;
+    background:var(--papaya); color:var(--cream-card);
+    padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:600;
+    transition:top 0.15s ease;
+  }
+  .skip-link:focus{top:12px;}
 
   /* ---------- Awning motif (signature) ---------- */
   .awning{
@@ -384,6 +394,8 @@
 </head>
 <body>
 
+<a href="#top" class="skip-link">Aller au contenu</a>
+
 <header class="site">
   <div class="nav-row">
     <a href="#top" class="brand"><img src="assets/logo.png" class="mark" alt="" aria-hidden="true">Cabana Crêpes</a>
@@ -470,11 +482,11 @@
         </div>
         <div class="photo-duo">
           <figure>
-            <img src="assets/tulipes-morges.jpg" alt="Parc de l'Indépendance en fleurs à Morges, au bord du lac Léman, à deux pas du kiosque">
+            <img src="assets/tulipes-morges.jpg" alt="Parc de l'Indépendance en fleurs à Morges, au bord du lac Léman, à deux pas du kiosque" loading="lazy">
             <figcaption>Le Parc de l'Indépendance, à deux pas, en pleine floraison</figcaption>
           </figure>
           <figure>
-            <img src="assets/nutella-crepe.jpg" alt="Crêpe au Nutella préparée au kiosque Cabana Crêpes">
+            <img src="assets/nutella-crepe.jpg" alt="Crêpe au Nutella préparée au kiosque Cabana Crêpes" loading="lazy">
             <figcaption>Fraîchement préparée au kiosque</figcaption>
           </figure>
         </div>
@@ -490,7 +502,7 @@
         <p>Le kiosque se transforme en piste de danse à ciel ouvert. Ambiance chaude, lac en fond, tout le monde bienvenu — débutants compris.</p>
       </div>
       <div class="bachata-card">
-        <img src="assets/cone-glace.jpg" alt="" aria-hidden="true" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,251,242,0.4); float:right; margin:-4px 0 10px 12px;">
+        <img src="assets/cone-glace.jpg" alt="" aria-hidden="true" loading="lazy" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,251,242,0.4); float:right; margin:-4px 0 10px 12px;">
         <span class="eyebrow">En partenariat avec</span>
         <h3>Franco Salsa, Lausanne</h3>
         <p style="margin:0; font-size:0.95rem; color:rgba(255,251,242,0.85);">Soirées organisées régulièrement à la belle saison. Dates annoncées sur nos réseaux — abonne-toi pour ne rien manquer.</p>
@@ -636,8 +648,8 @@ function renderMenu(){
   grid.innerHTML = MENU_DATA.map(cat => `
     <div class="menu-board${cat.wide ? ' wide' : ''}">
       ${cat.video
-        ? `<video class="board-video" src="${cat.video}" poster="${cat.poster || ''}" autoplay muted loop playsinline></video>`
-        : (cat.image ? `<img class="board-img" src="${cat.image}" alt="${cat.title}">` : '')}
+        ? `<video class="board-video" data-src="${cat.video}" poster="${cat.poster || ''}" muted loop playsinline preload="none"></video>`
+        : (cat.image ? `<img class="board-img" src="${cat.image}" alt="${cat.title}" loading="lazy">` : '')}
       <h3><span class="swatch" aria-hidden="true"></span>${cat.title}</h3>
       <div class="sub">${cat.sub}</div>
       ${cat.type === 'chips'
@@ -654,10 +666,21 @@ function renderMenu(){
   `).join('');
 }
 
+// Convertit "12h00 – 22h00" en minutes depuis minuit ({open, close})
+function parseHoursRange(str){
+  const m = str && str.match(/(\d{1,2})h(\d{2})\D+(\d{1,2})h(\d{2})/);
+  if (!m) return null;
+  return {
+    open: parseInt(m[1], 10) * 60 + parseInt(m[2], 10),
+    close: parseInt(m[3], 10) * 60 + parseInt(m[4], 10)
+  };
+}
+
 function renderHours(){
   const list = document.getElementById('hours-list');
   document.getElementById('season-note').textContent = SEASON_NOTE;
-  const today = new Date().getDay(); // 0 = dimanche
+  const now = new Date();
+  const today = now.getDay(); // 0 = dimanche
   const order = [1,2,3,4,5,6,0]; // lundi -> dimanche
   list.innerHTML = HOURS_DATA.map((h, i) => `
     <div class="hours-row" ${order[i] === today ? 'style="color:var(--papaya)"' : ''}>
@@ -670,22 +693,47 @@ function renderHours(){
   const pill = document.getElementById('status-pill');
   const pillText = document.getElementById('status-text');
 
+  function setClosed(message){
+    pill.classList.remove('open'); pill.classList.add('closed');
+    pillText.textContent = message;
+  }
+
   // Ouvert de mars (2, index 0-based) à octobre (9) inclus
-  const month = new Date().getMonth();
+  const month = now.getMonth();
   const inSeason = month >= 2 && month <= 9;
 
   if (!inSeason) {
     heroHours.textContent = "Fermé (hors saison)";
-    pill.classList.remove('open'); pill.classList.add('closed');
-    pillText.textContent = "Fermé — de retour en mars";
-  } else if (todayEntry) {
-    heroHours.textContent = todayEntry.hours;
-    if (todayEntry.hours === "Fermé") {
-      pill.classList.remove('open'); pill.classList.add('closed');
-      pillText.textContent = "Fermé aujourd'hui";
-    } else {
-      pillText.textContent = "Ouvert " + todayEntry.hours;
-    }
+    setClosed("Fermé — de retour en mars");
+    return;
+  }
+
+  if (!todayEntry) return;
+  heroHours.textContent = todayEntry.hours;
+
+  if (todayEntry.hours === "Fermé") {
+    setClosed("Fermé aujourd'hui");
+    return;
+  }
+
+  const range = parseHoursRange(todayEntry.hours);
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+  if (!range) {
+    // Format d'horaire non reconnu : on affiche l'horaire sans statut temps réel
+    pill.classList.add('open');
+    pillText.textContent = "Ouvert " + todayEntry.hours;
+  } else if (nowMinutes < range.open) {
+    const openH = String(Math.floor(range.open / 60)).padStart(2, '0');
+    const openM = String(range.open % 60).padStart(2, '0');
+    setClosed(`Fermé — ouvre à ${openH}h${openM}`);
+  } else if (nowMinutes >= range.close) {
+    setClosed("Fermé — à demain");
+  } else {
+    const closeH = String(Math.floor(range.close / 60)).padStart(2, '0');
+    const closeM = String(range.close % 60).padStart(2, '0');
+    pill.classList.add('open');
+    pillText.textContent = `Ouvert jusqu'à ${closeH}h${closeM}`;
   }
 }
 
@@ -693,16 +741,34 @@ document.getElementById('year').textContent = new Date().getFullYear();
 renderMenu();
 renderHours();
 
+// Charge et lance les vidéos de la carte uniquement quand elles entrent dans le viewport
+const videoObserver = new IntersectionObserver((entries, observer) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const video = entry.target;
+    if (video.dataset.src) {
+      video.src = video.dataset.src;
+      video.removeAttribute('data-src');
+      video.load();
+      video.play().catch(() => {});
+    }
+    observer.unobserve(video);
+  });
+}, { rootMargin: '200px' });
+document.querySelectorAll('.board-video[data-src]').forEach(v => videoObserver.observe(v));
+
 const menuToggle = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 menuToggle.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('nav-open');
   menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  menuToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
   menuToggle.textContent = isOpen ? '✕' : '☰';
 });
 navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   navLinks.classList.remove('nav-open');
   menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Ouvrir le menu');
   menuToggle.textContent = '☰';
 }));
 </script>
