@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabana Crêpes — Kiosque au bord du lac, Morges</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta property="og:title" content="Cabana Crêpes — Morges">
+<meta property="og:description" content="Crêpes fraîches et glace artisanale sur les rives du lac Léman, Place du Casino, Morges.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cabana-crepes.vercel.app/">
+<meta property="og:image" content="assets/logo.png">
+<meta name="twitter:card" content="summary">
+<meta name="description" content="Crêpes fraîches et glace artisanale sur les rives du lac Léman, Place du Casino, Morges. Soirées bachata en partenariat avec Franco Salsa.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Cabana Crêpes",
+  "servesCuisine": ["Crêpes", "Glace artisanale", "Café"],
+  "priceRange": "CHF 4\u201320",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Place du Casino",
+    "addressLocality": "Morges",
+    "postalCode": "1110",
+    "addressCountry": "CH"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 46.508340,
+    "longitude": 6.500030
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "12:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "22:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "11:00", "closes": "22:00" }
+  ],
+  "url": "https://cabana-crepes.vercel.app/",
+  "sameAs": [
+    "https://www.instagram.com/cabanacrepes",
+    "https://www.facebook.com/CabanaCrepesMorges"
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lake-deep:#0F3D3E;
+    --lake-mid:#1C5C57;
+    --lake-glow:#3E8E85;
+    --sand:#F2E8D5;
+    --sand-dim:#E9DCC0;
+    --papaya:#E8672E;
+    --papaya-dark:#C74F1F;
+    --coral:#E23E68;
+    --coral-dark:#C22C54;
+    --ink:#1A2624;
+    --cream-card:#FFFBF2;
+    --line: rgba(26,38,36,0.12);
+    --radius: 22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.72rem;
+    font-weight:600;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--papaya); outline-offset:3px;}
+
+  /* ---------- Awning motif (signature) ---------- */
+  .awning{
+    height:34px;
+    width:100%;
+    background:
+      repeating-linear-gradient(115deg,
+        var(--papaya) 0 40px,
+        var(--coral) 40px 80px);
+    -webkit-clip-path: polygon(0 0,100% 0,100% 55%,97.5% 100%,95% 55%,92.5% 100%,90% 55%,87.5% 100%,85% 55%,82.5% 100%,80% 55%,77.5% 100%,75% 55%,72.5% 100%,70% 55%,67.5% 100%,65% 55%,62.5% 100%,60% 55%,57.5% 100%,55% 55%,52.5% 100%,50% 55%,47.5% 100%,45% 55%,42.5% 100%,40% 55%,37.5% 100%,35% 55%,32.5% 100%,30% 55%,27.5% 100%,25% 55%,22.5% 100%,20% 55%,17.5% 100%,15% 55%,12.5% 100%,10% 55%,7.5% 100%,5% 55%,2.5% 100%,0 55%);
+    clip-path: polygon(0 0,100% 0,100% 55%,97.5% 100%,95% 55%,92.5% 100%,90% 55%,87.5% 100%,85% 55%,82.5% 100%,80% 55%,77.5% 100%,75% 55%,72.5% 100%,70% 55%,67.5% 100%,65% 55%,62.5% 100%,60% 55%,57.5% 100%,55% 55%,52.5% 100%,50% 55%,47.5% 100%,45% 55%,42.5% 100%,40% 55%,37.5% 100%,35% 55%,32.5% 100%,30% 55%,27.5% 100%,25% 55%,22.5% 100%,20% 55%,17.5% 100%,15% 55%,12.5% 100%,10% 55%,7.5% 100%,5% 55%,2.5% 100%,0 55%);
+  }
+  .awning.flip{transform:rotate(180deg);}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:var(--lake-deep);
+    color:var(--sand);
+  }
+  .nav-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    max-width:1080px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:700; font-size:1.25rem;
+    text-decoration:none; color:var(--sand);
+  }
+  .brand .mark{
+    width:38px;height:38px;border-radius:50%;
+    object-fit:cover;
+    flex-shrink:0;
+    border:2px solid rgba(242,232,213,0.25);
+  }
+  nav.links{display:flex; gap:22px; font-size:0.92rem; font-weight:500;}
+  nav.links a{text-decoration:none; opacity:0.88;}
+  nav.links a:hover{opacity:1; text-decoration:underline;}
+  .status-pill{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; font-weight:600;
+    padding:6px 12px; border-radius:999px; letter-spacing:0.04em;
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(255,255,255,0.08);
+  }
+  .status-pill .dot{width:7px;height:7px;border-radius:50%;}
+  .status-pill.open .dot{background:#7BD68C;}
+  .status-pill.closed .dot{background:#E86868;}
+  .menu-toggle{display:none; background:none; border:none; color:var(--sand); font-size:1.6rem; cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(ellipse at 15% -10%, rgba(62,142,133,0.55), transparent 55%),
+      var(--lake-deep);
+    color:var(--sand);
+    padding:64px 0 88px;
+    position:relative;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center;}
+  .hero .eyebrow{color:var(--lake-glow);}
+  .hero h1{
+    font-size:clamp(2.6rem, 5.2vw, 4.4rem);
+    line-height:0.98;
+    margin:14px 0 20px;
+  }
+  .hero h1 em{font-style:italic; color:var(--papaya);}
+  .hero p.lead{
+    font-size:1.12rem; max-width:46ch; color:rgba(242,232,213,0.86);
+    margin-bottom:30px;
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:14px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:999px;
+    font-weight:600; font-size:0.98rem; text-decoration:none;
+    border:2px solid transparent; cursor:pointer;
+    transition:transform 0.15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--papaya); color:var(--cream-card);}
+  .btn-ghost{background:transparent; color:var(--sand); border-color:rgba(242,232,213,0.4);}
+
+  .hero-visual{position:relative; padding-top:38px;}
+  .hero-photo{
+    width:72%; margin-left:auto;
+    border-radius:18px;
+    border:6px solid var(--cream-card);
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    transform:rotate(3deg);
+    aspect-ratio:1/1; object-fit:cover;
+  }
+  .hero-card{
+    background:var(--cream-card); color:var(--ink);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow:0 24px 60px rgba(0,0,0,0.28);
+    transform:rotate(-2deg);
+    position:relative;
+    margin-top:-56px;
+    margin-right:14%;
+  }
+  .hero-card .kicker{font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--papaya-dark); font-weight:600;}
+  .hero-card h3{font-size:1.4rem; margin:6px 0 14px;}
+  .hero-card ul{list-style:none; margin:0; padding:0; display:grid; gap:10px; font-size:0.94rem;}
+  .hero-card li{display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--line); padding-bottom:8px;}
+  .hero-card li:last-child{border-bottom:none;}
+
+  /* ---------- Section shell ---------- */
+  section{padding:72px 0;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head .eyebrow{color:var(--papaya-dark);}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.8rem); margin-top:10px;}
+  .section-head p{color:rgba(26,38,36,0.7); margin-top:12px; font-size:1.05rem;}
+
+  /* ---------- Menu ---------- */
+  #menu{background:var(--sand);}
+  .menu-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:36px; align-items:start;}
+  .menu-board{
+    background:var(--cream-card);
+    border-radius:var(--radius);
+    padding:30px 28px;
+    border:1px solid var(--line);
+  }
+  .menu-board.wide{grid-column:1/-1;}
+  .menu-board h3{
+    font-size:1.3rem; margin-bottom:4px; color:var(--lake-deep);
+    display:flex; align-items:center; gap:10px;
+  }
+  .menu-board h3 .swatch{width:12px;height:12px;border-radius:3px;background:var(--papaya);}
+  .menu-board .sub{font-size:0.85rem; color:rgba(26,38,36,0.55); margin-bottom:18px;}
+  .board-img{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:14px; margin-bottom:18px;}
+  .board-video{width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:14px; margin-bottom:18px; background:#000;}
+  .menu-item{
+    padding:10px 0; border-bottom:1px solid var(--line);
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item .name{font-weight:600; font-size:0.98rem; display:block;}
+  .menu-item .desc{display:block; font-weight:400; font-size:0.84rem; color:rgba(26,38,36,0.6); margin-top:2px;}
+  .menu-note{
+    grid-column:1/-1;
+    font-size:0.85rem; color:rgba(26,38,36,0.55);
+    border-top:1px dashed var(--line); padding-top:16px; margin-top:6px;
+  }
+  .chip-grid{display:flex; flex-wrap:wrap; gap:9px;}
+  .chip{
+    font-size:0.85rem; font-weight:500;
+    padding:7px 14px; border-radius:999px;
+    background:var(--sand-dim); color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .board-foot{
+    margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+    font-size:0.82rem; color:rgba(26,38,36,0.55);
+  }
+  .sub-group{margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--papaya-dark); font-weight:600;}
+  .sub-group:first-of-type{margin-top:0;}
+
+  /* ---------- Localisation ---------- */
+  #lieu{background:var(--lake-deep); color:var(--sand);}
+  #lieu .section-head p{color:rgba(242,232,213,0.72);}
+  #lieu .section-head .eyebrow{color:var(--lake-glow);}
+  .lieu-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;}
+  .map-frame{
+    border-radius:var(--radius); overflow:hidden;
+    border:3px solid rgba(242,232,213,0.15);
+    aspect-ratio:4/3.1;
+  }
+  .map-frame iframe{width:100%; height:100%; border:0;}
+  .hours-card{
+    background:rgba(242,232,213,0.06);
+    border:1px solid rgba(242,232,213,0.18);
+    border-radius:var(--radius);
+    padding:26px;
+  }
+  .hours-card h3{font-size:1.2rem; margin-bottom:16px;}
+  .hours-row{
+    display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono',monospace; font-size:0.9rem;
+    padding:9px 0; border-bottom:1px solid rgba(242,232,213,0.12);
+  }
+  .hours-row:last-of-type{border-bottom:none;}
+  .hours-row .day{color:rgba(242,232,213,0.7);}
+  .addr-block{margin-top:22px; padding-top:18px; border-top:1px dashed rgba(242,232,213,0.2); font-size:0.95rem;}
+  .addr-block .eyebrow{color:var(--lake-glow); display:block; margin-bottom:6px;}
+
+  .photo-duo{
+    grid-column:1/-1;
+    display:grid; grid-template-columns:1.3fr 1fr; gap:18px;
+    margin-top:12px;
+  }
+  .photo-duo figure{margin:0; position:relative; border-radius:16px; overflow:hidden; aspect-ratio:16/10;}
+  .photo-duo figure img{width:100%; height:100%; object-fit:cover;}
+  .photo-duo figcaption{
+    position:absolute; left:0; right:0; bottom:0;
+    padding:10px 14px; font-size:0.78rem;
+    background:linear-gradient(0deg, rgba(15,61,62,0.85), transparent);
+    color:var(--sand);
+  }
+
+  /* ---------- Bachata (signature moment) ---------- */
+  #bachata{
+    background:
+      linear-gradient(180deg, var(--coral) 0%, var(--coral-dark) 100%);
+    color:var(--cream-card);
+    position:relative; overflow:hidden;
+  }
+  #bachata::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.07) 0 2px, transparent 2px 42px);
+    pointer-events:none;
+  }
+  #bachata .wrap{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center;}
+  #bachata .eyebrow{color:rgba(255,251,242,0.75);}
+  #bachata h2{font-size:clamp(2rem,3.6vw,2.9rem); margin-top:10px;}
+  #bachata p{font-size:1.05rem; color:rgba(255,251,242,0.88); margin-top:14px; max-width:44ch;}
+  .bachata-card{
+    background:rgba(255,251,242,0.1);
+    border:1px solid rgba(255,251,242,0.25);
+    border-radius:var(--radius);
+    padding:28px;
+    backdrop-filter:blur(2px);
+  }
+  .bachata-card .eyebrow{color:rgba(255,251,242,0.7);}
+  .bachata-card h3{font-size:1.3rem; margin:8px 0 14px;}
+  .bachata-card .partner{
+    display:flex; align-items:center; gap:12px;
+    margin-top:18px; padding-top:18px; border-top:1px dashed rgba(255,251,242,0.3);
+    font-size:0.92rem;
+  }
+  .bachata-card .partner .p-mark{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--lake-deep);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif; font-weight:700; font-size:0.95rem;
+    flex-shrink:0;
+  }
+
+  /* ---------- Contact / footer ---------- */
+  footer{background:var(--ink); color:var(--sand); padding:56px 0 30px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px;}
+  footer h4{font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:0.1em; font-size:0.75rem; color:rgba(242,232,213,0.5); margin-bottom:14px;}
+  footer .foot-brand{font-family:'Fraunces',serif; font-size:1.4rem; font-weight:700; margin-bottom:10px;}
+  footer p{color:rgba(242,232,213,0.65); font-size:0.92rem; max-width:34ch;}
+  .social-row{display:flex; gap:12px; margin-top:6px;}
+  .social-row a{
+    width:38px;height:38px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(242,232,213,0.08); text-decoration:none;
+    font-size:0.85rem; font-weight:700;
+  }
+  .social-row a:hover{background:var(--papaya);}
+  footer ul{list-style:none; margin:0; padding:0; display:grid; gap:10px; font-size:0.92rem;}
+  footer ul a{text-decoration:none; color:rgba(242,232,213,0.75);}
+  footer ul a:hover{color:var(--sand); text-decoration:underline;}
+  .footer-base{
+    max-width:1080px; margin:40px auto 0; padding:20px 24px 0;
+    border-top:1px solid rgba(242,232,213,0.1);
+    font-size:0.8rem; color:rgba(242,232,213,0.4);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    nav.links{
+      display:none;
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; gap:0;
+      background:var(--lake-deep);
+      border-top:1px solid rgba(242,232,213,0.12);
+      box-shadow:0 12px 24px rgba(0,0,0,0.3);
+    }
+    nav.links.nav-open{display:flex;}
+    nav.links a{padding:16px 24px; border-bottom:1px solid rgba(242,232,213,0.08);}
+    .menu-toggle{display:block;}
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero-visual{order:-1; padding-top:0;}
+    .hero-photo{width:100%; transform:none; margin-bottom:-40px;}
+    .hero-card{transform:none; margin:0 0 0 8%;}
+    .menu-grid{grid-template-columns:1fr;}
+    .lieu-grid{grid-template-columns:1fr;}
+    #bachata .wrap{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr; gap:30px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a href="#top" class="brand"><img src="assets/logo.png" class="mark" alt="" aria-hidden="true">Cabana Crêpes</a>
+    <nav class="links" id="nav-links">
+      <a href="#menu">Carte</a>
+      <a href="#lieu">Nous trouver</a>
+      <a href="#bachata">Bachata</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="status-pill open" id="status-pill">
+      <span class="dot" aria-hidden="true"></span><span id="status-text">Ouvert aujourd'hui</span>
+    </span>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Place du Casino · Morges · Bord du lac Léman</span>
+        <h1>Des crêpes chaudes,<br>une <em>glace artisanale</em>,<br>vue sur le lac.</h1>
+        <p class="lead">Kiosque familial posé sur la rive, à deux pas du Casino de Morges. On vient pour la crêpe, on reste pour la vue.</p>
+        <div class="cta-row">
+          <a href="#menu" class="btn btn-primary">Voir la carte</a>
+          <a href="#lieu" class="btn btn-ghost">Nous trouver</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="hero-photo" src="assets/dish-glace-crepe.jpg" alt="Crêpe garnie de trois boules de glace artisanale, chantilly maison et vermicelles — spécialité Cabana Crêpes">
+        <div class="hero-card">
+        <span class="kicker">Aujourd'hui</span>
+        <h3>Sur le pouce</h3>
+        <ul>
+          <li><span>Ouverture</span><span id="hero-hours">—</span></li>
+          <li><span>Adresse</span><span>Place du Casino, Morges</span></li>
+          <li><span>Best-seller</span><span>Crêpe Banana Nutella</span></li>
+          <li><span>Coup de cœur</span><span>Glace artisanale Caramel Salidou</span></li>
+        </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="awning" aria-hidden="true"></div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">La carte</span>
+        <h2>Crêpes &amp; glace artisanale</h2>
+        <p>Composée sur place, à emporter ou à déguster sur la terrasse. Carte donnée à titre indicatif.</p>
+      </div>
+      <div class="menu-grid" id="menu-grid"><!-- rempli par MENU_DATA --></div>
+    </div>
+  </section>
+
+  <div class="awning flip" aria-hidden="true"></div>
+
+  <section id="lieu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Nous trouver</span>
+        <h2>Sur la promenade, Place du Casino</h2>
+        <p>Impossible à louper en longeant le lac.</p>
+      </div>
+      <div class="lieu-grid">
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=46.508340,6.500030&z=18&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Carte — Cabana Crêpes, Morges"></iframe>
+        </div>
+        <div class="hours-card">
+          <h3>Horaires</h3>
+          <div id="hours-list"><!-- rempli par HOURS_DATA --></div>
+          <div class="board-foot" id="season-note" style="margin-top:14px; padding-top:14px; border-top:1px dashed rgba(242,232,213,0.2); color:rgba(242,232,213,0.65); font-size:0.85rem;"></div>
+          <div class="addr-block">
+            <span class="eyebrow">Adresse</span>
+            Cabana Crêpes<br>Place du Casino<br>1110 Morges, Suisse<br>
+            <a href="https://maps.app.goo.gl/iRJVqDGNQ7x8CeUZ7" target="_blank" rel="noopener" style="color:var(--lake-glow); font-weight:600; text-decoration:underline; display:inline-block; margin-top:8px;">Itinéraire sur Google Maps →</a>
+          </div>
+        </div>
+        <div class="photo-duo">
+          <figure>
+            <img src="assets/tulipes-morges.jpg" alt="Parc de l'Indépendance en fleurs à Morges, au bord du lac Léman, à deux pas du kiosque">
+            <figcaption>Le Parc de l'Indépendance, à deux pas, en pleine floraison</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/nutella-crepe.jpg" alt="Crêpe au Nutella préparée au kiosque Cabana Crêpes">
+            <figcaption>Fraîchement préparée au kiosque</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bachata">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Les soirées</span>
+        <h2>Bachata au bord de l'eau</h2>
+        <p>Le kiosque se transforme en piste de danse à ciel ouvert. Ambiance chaude, lac en fond, tout le monde bienvenu — débutants compris.</p>
+      </div>
+      <div class="bachata-card">
+        <img src="assets/cone-glace.jpg" alt="" aria-hidden="true" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid rgba(255,251,242,0.4); float:right; margin:-4px 0 10px 12px;">
+        <span class="eyebrow">En partenariat avec</span>
+        <h3>Franco Salsa, Lausanne</h3>
+        <p style="margin:0; font-size:0.95rem; color:rgba(255,251,242,0.85);">Soirées organisées régulièrement à la belle saison. Dates annoncées sur nos réseaux — abonne-toi pour ne rien manquer.</p>
+        <div class="partner">
+          <span class="p-mark" aria-hidden="true">FS</span>
+          <span>Franco Salsa · École &amp; soirées bachata, Lausanne</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="foot-brand">Cabana Crêpes</div>
+        <p>Kiosque à crêpes et glace artisanale, Place du Casino, Morges — au bord du lac Léman.</p>
+        <div class="social-row">
+          <a href="https://www.instagram.com/cabanacrepes" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/CabanaCrepesMorges" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        </div>
+      </div>
+      <div>
+        <h4>Le site</h4>
+        <ul>
+          <li><a href="#menu">Carte</a></li>
+          <li><a href="#lieu">Nous trouver</a></li>
+          <li><a href="#bachata">Soirées bachata</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:cabana.crepes.morges@gmail.com">cabana.crepes.morges@gmail.com</a></li>
+          <li>Place du Casino, Morges</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span id="year"></span> Cabana Crêpes</span>
+      <span>Fait avec 🥞 à Morges</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   DONNÉES À MODIFIER — c'est ici que tu changes tout
+   (menu, prix, horaires) sans toucher au reste du fichier.
+   ============================================================ */
+
+const MENU_DATA = [
+  {
+    title: "Glaces artisanales",
+    sub: "Au cornet ou en pot — petite, moyenne, grande ou maxi",
+    type: "chips",
+    image: "assets/glaces-artisanales.jpg",
+    items: [
+      "Caramel beurre salé", "Pistache", "Noisette aux éclats caramélisées",
+      "Chocolat", "Cannelle", "Stracciatella", "Café", "Tiramisu", "Vanille",
+      "Spéculoos", "Nuty", "Barbe à papa", "Bubble gum", "Mont-Blanc",
+      "Fiordilatte", "Rhum raisin", "Amarena", "Double crème de la Gruyère",
+    ],
+    foot: "Crème fouettée, Nutella® ou Smarties en supplément."
+  },
+  {
+    title: "Sorbets plein fruit",
+    sub: "Sans lait",
+    type: "chips",
+    image: "assets/sorbets-fruit.jpg",
+    items: [
+      "Carotte, orange, gingembre", "Cassis", "Citron de Sicile", "Coco",
+      "Fraise Sengana", "Framboise", "Mangue Alphonso", "Melon Charentais",
+      "Pêche de vigne",
+    ]
+  },
+  {
+    title: "Crêpes bretonnes",
+    sub: "Au sarrasin « blé noir » — salées",
+    type: "list",
+    video: "assets/la-complete.mp4",
+    poster: "assets/la-complete.jpg",
+    items: [
+      { name: "La Complète", desc: "Fromage, jambon, œuf, herbes" },
+      { name: "La Cabana", desc: "Fromage, jambon, œuf, herbes, roquette" },
+      { name: "L'Italienne", desc: "Fromage, œuf, tomate, roquette, copeaux de parmesan, huile d'olive" },
+      { name: "La Chevrette", desc: "Fromage de chèvre, pesto, œuf, roquette, miel, huile d'olive" },
+    ]
+  },
+  {
+    title: "Crêpes sucrées",
+    sub: "À la farine blanche",
+    type: "list",
+    image: "assets/crepe-macarons.jpg",
+    items: [
+      { name: "Nutella® / Sucre-citron / Sucre-cannelle" },
+      { name: "Crêpe Mont Blanc", desc: "Crème de marron, éclats de meringue" },
+      { name: "Crêpe Caramel", desc: "Caramel, crème fouettée, amandes effilées, glace vanille" },
+      { name: "Crêpe Banana Nutella", desc: "Nutella®, banane, crème fouettée" },
+      { name: "Crêpe Limoncello", desc: "Sucre, liqueur de Limoncello et sa boule de sorbet citron" },
+      { name: "Crêpe Grand Marnier®", desc: "Sucre, liqueur de Cognac à l'orange" },
+      { name: "Crêpe Coco", desc: "Crème chocolat Tonitella, noix de coco râpée, crème fouettée" },
+      { name: "Crêpe Banana Split", desc: "Nutella®, banane, boules de glace vanille, chocolat et fraise, crème fouettée" },
+    ],
+    foot: "Supplément boule de glace : 27 parfums au choix."
+  },
+  {
+    title: "Cafés & boissons",
+    sub: "Votre pause, face au lac",
+    type: "list",
+    wide: true,
+    items: [
+      { name: "Espresso · Ristretto · Café", desc: "Intense · court · italien" },
+      { name: "Cappuccino", desc: "Équilibré, onctueux, lait mousseux" },
+      { name: "Latte caramel salé", desc: "Lait chaud, espresso, caramel salé" },
+      { name: "Cold brew", desc: "Café infusé à froid, doux et sans amertume" },
+      { name: "Matcha latte", desc: "Matcha japonais, lait froid" },
+      { name: "Strawberry matcha latte", desc: "Fraise, matcha, lait" },
+      { name: "Affogato", desc: "Glace vanille, espresso" },
+    ],
+    foot: "Sirop vanille ou caramel salé, crème fouettée — sur demande."
+  },
+];
+
+const HOURS_DATA = [
+  { day: "Lundi",    hours: "12h00 – 22h00" },
+  { day: "Mardi",    hours: "12h00 – 22h00" },
+  { day: "Mercredi", hours: "12h00 – 22h00" },
+  { day: "Jeudi",    hours: "12h00 – 22h00" },
+  { day: "Vendredi", hours: "12h00 – 22h00" },
+  { day: "Samedi",   hours: "10h00 – 22h00" },
+  { day: "Dimanche", hours: "11h00 – 22h00" },
+];
+const SEASON_NOTE = "Ouvert de mars à octobre";
+
+/* ============================================================
+   Rendu — pas besoin d'y toucher
+   ============================================================ */
+
+function renderMenu(){
+  const grid = document.getElementById('menu-grid');
+  grid.innerHTML = MENU_DATA.map(cat => `
+    <div class="menu-board${cat.wide ? ' wide' : ''}">
+      ${cat.video
+        ? `<video class="board-video" src="${cat.video}" poster="${cat.poster || ''}" autoplay muted loop playsinline></video>`
+        : (cat.image ? `<img class="board-img" src="${cat.image}" alt="${cat.title}">` : '')}
+      <h3><span class="swatch" aria-hidden="true"></span>${cat.title}</h3>
+      <div class="sub">${cat.sub}</div>
+      ${cat.type === 'chips'
+        ? `<div class="chip-grid">${cat.items.map(name => `<span class="chip">${name}</span>`).join('')}</div>`
+        : cat.items.map(it => `
+          <div class="menu-item">
+            <span class="name">${it.name}</span>
+            ${it.desc ? `<span class="desc">${it.desc}</span>` : ''}
+          </div>
+        `).join('')
+      }
+      ${cat.foot ? `<div class="board-foot">${cat.foot}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderHours(){
+  const list = document.getElementById('hours-list');
+  document.getElementById('season-note').textContent = SEASON_NOTE;
+  const today = new Date().getDay(); // 0 = dimanche
+  const order = [1,2,3,4,5,6,0]; // lundi -> dimanche
+  list.innerHTML = HOURS_DATA.map((h, i) => `
+    <div class="hours-row" ${order[i] === today ? 'style="color:var(--papaya)"' : ''}>
+      <span class="day">${h.day}</span><span>${h.hours}</span>
+    </div>
+  `).join('');
+
+  const todayEntry = HOURS_DATA[order.indexOf(today)];
+  const heroHours = document.getElementById('hero-hours');
+  const pill = document.getElementById('status-pill');
+  const pillText = document.getElementById('status-text');
+
+  // Ouvert de mars (2, index 0-based) à octobre (9) inclus
+  const month = new Date().getMonth();
+  const inSeason = month >= 2 && month <= 9;
+
+  if (!inSeason) {
+    heroHours.textContent = "Fermé (hors saison)";
+    pill.classList.remove('open'); pill.classList.add('closed');
+    pillText.textContent = "Fermé — de retour en mars";
+  } else if (todayEntry) {
+    heroHours.textContent = todayEntry.hours;
+    if (todayEntry.hours === "Fermé") {
+      pill.classList.remove('open'); pill.classList.add('closed');
+      pillText.textContent = "Fermé aujourd'hui";
+    } else {
+      pillText.textContent = "Ouvert " + todayEntry.hours;
+    }
+  }
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+renderMenu();
+renderHours();
+
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.getElementById('nav-links');
+menuToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('nav-open');
+  menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  menuToggle.textContent = isOpen ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('nav-open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.textContent = '☰';
+}));
+</script>
+
+</body>
+</html>
