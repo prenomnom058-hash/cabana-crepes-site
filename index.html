@@ -276,6 +276,13 @@
   .sub-group:first-of-type{margin-top:0;}
 
   /* ---------- Avis ---------- */
+  .rating-summary{
+    display:flex; align-items:center; gap:12px;
+    margin-top:18px;
+  }
+  .rating-summary .rating-value{font-family:'Fraunces',serif; font-weight:700; font-size:1.8rem; color:var(--lake-deep);}
+  .rating-summary .stars{color:var(--papaya); font-size:1.2rem; letter-spacing:2px;}
+  .rating-summary .rating-count{font-family:'IBM Plex Mono',monospace; font-size:0.82rem; color:rgba(26,38,36,0.6);}
   .reviews-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
   .review-card{
     background:var(--cream-card);
@@ -500,6 +507,11 @@
         <span class="eyebrow">Avis Google</span>
         <h2>Ce qu'on en dit</h2>
         <p>Une sélection d'avis laissés par nos clients sur Google.</p>
+        <div class="rating-summary">
+          <span class="rating-value">4,6</span>
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span class="rating-count">268 avis Google</span>
+        </div>
       </div>
       <div class="reviews-grid" id="reviews-grid"><!-- rempli par TESTIMONIALS_DATA --></div>
       <a href="https://maps.app.goo.gl/iRJVqDGNQ7x8CeUZ7" target="_blank" rel="noopener" class="reviews-link">Voir tous les avis sur Google →</a>
