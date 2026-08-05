@@ -254,7 +254,9 @@
     padding:10px 0; border-bottom:1px solid var(--line);
   }
   .menu-item:last-child{border-bottom:none;}
-  .menu-item .name{font-weight:600; font-size:0.98rem; display:block;}
+  .menu-item .name-row{display:flex; justify-content:space-between; align-items:baseline; gap:14px;}
+  .menu-item .name{font-weight:600; font-size:0.98rem;}
+  .menu-item .price{font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:0.85rem; color:var(--papaya-dark); white-space:nowrap;}
   .menu-item .desc{display:block; font-weight:400; font-size:0.84rem; color:rgba(26,38,36,0.6); margin-top:2px;}
   .menu-note{
     grid-column:1/-1;
@@ -653,10 +655,10 @@ const MENU_DATA = [
     video: "assets/la-complete.mp4",
     poster: "assets/la-complete.jpg",
     items: [
-      { name: "La Complète", desc: "Fromage, jambon, œuf, herbes" },
-      { name: "La Cabana", desc: "Fromage, jambon, œuf, herbes, roquette" },
-      { name: "L'Italienne", desc: "Fromage, œuf, tomate, roquette, copeaux de parmesan, huile d'olive" },
-      { name: "La Chevrette", desc: "Fromage de chèvre, pesto, œuf, roquette, miel, huile d'olive" },
+      { name: "La Complète", desc: "Fromage, jambon, œuf, herbes", price: "15.-" },
+      { name: "La Cabana", desc: "Fromage, jambon, œuf, herbes, roquette", price: "16.-" },
+      { name: "L'Italienne", desc: "Fromage, œuf, tomate, roquette, copeaux de parmesan, huile d'olive", price: "18.-" },
+      { name: "La Chevrette", desc: "Fromage de chèvre, pesto, œuf, roquette, miel, huile d'olive", price: "18.-" },
     ]
   },
   {
@@ -665,16 +667,16 @@ const MENU_DATA = [
     type: "list",
     image: "assets/crepe-macarons.jpg",
     items: [
-      { name: "Nutella® / Sucre-citron / Sucre-cannelle" },
-      { name: "Crêpe Mont Blanc", desc: "Crème de marron, éclats de meringue" },
-      { name: "Crêpe Caramel", desc: "Caramel, crème fouettée, amandes effilées, glace vanille" },
-      { name: "Crêpe Banana Nutella", desc: "Nutella®, banane, crème fouettée" },
-      { name: "Crêpe Limoncello", desc: "Sucre, liqueur de Limoncello et sa boule de sorbet citron" },
-      { name: "Crêpe Grand Marnier®", desc: "Sucre, liqueur de Cognac à l'orange" },
-      { name: "Crêpe Coco", desc: "Crème chocolat Tonitella, noix de coco râpée, crème fouettée" },
-      { name: "Crêpe Banana Split", desc: "Nutella®, banane, boules de glace vanille, chocolat et fraise, crème fouettée" },
+      { name: "Nutella® / Sucre-citron / Sucre-cannelle", price: "8.-" },
+      { name: "Crêpe Mont Blanc", desc: "Crème de marron, éclats de meringue", price: "10.-" },
+      { name: "Crêpe Caramel", desc: "Caramel, crème fouettée, amandes effilées, glace vanille", price: "13.-" },
+      { name: "Crêpe Banana Nutella", desc: "Nutella®, banane, crème fouettée", price: "12.-" },
+      { name: "Crêpe Limoncello", desc: "Sucre, liqueur de Limoncello et sa boule de sorbet citron", price: "12.-" },
+      { name: "Crêpe Grand Marnier®", desc: "Sucre, liqueur de Cognac à l'orange", price: "10.-" },
+      { name: "Crêpe Coco", desc: "Crème chocolat Tonitella, noix de coco râpée, crème fouettée", price: "10.-" },
+      { name: "Crêpe Banana Split", desc: "Nutella®, banane, boules de glace vanille, chocolat et fraise, crème fouettée", price: "18.-" },
     ],
-    foot: "Supplément boule de glace : 27 parfums au choix."
+    foot: "Supplément boule de glace (4.-) : 27 parfums au choix."
   },
   {
     title: "Cafés & boissons",
@@ -683,13 +685,13 @@ const MENU_DATA = [
     wide: true,
     image: "assets/matcha.jpg",
     items: [
-      { name: "Espresso · Ristretto · Café", desc: "Intense · court · italien" },
-      { name: "Cappuccino", desc: "Équilibré, onctueux, lait mousseux" },
+      { name: "Espresso · Ristretto · Café", desc: "Intense · court · italien", price: "4.-" },
+      { name: "Cappuccino", desc: "Équilibré, onctueux, lait mousseux", price: "6.-" },
       { name: "Latte caramel salé", desc: "Lait chaud, espresso, caramel salé" },
       { name: "Cold brew", desc: "Café infusé à froid, doux et sans amertume" },
       { name: "Matcha latte", desc: "Matcha japonais, lait froid" },
       { name: "Strawberry matcha latte", desc: "Fraise, matcha, lait" },
-      { name: "Affogato", desc: "Glace vanille, espresso" },
+      { name: "Affogato", desc: "Glace vanille, espresso", price: "8.-" },
     ],
     foot: "Sirop vanille ou caramel salé, crème fouettée — sur demande."
   },
@@ -756,7 +758,10 @@ function renderMenu(){
         ? `<div class="chip-grid">${cat.items.map(name => `<span class="chip">${name}</span>`).join('')}</div>`
         : cat.items.map(it => `
           <div class="menu-item">
-            <span class="name">${it.name}</span>
+            <div class="name-row">
+              <span class="name">${it.name}</span>
+              ${it.price ? `<span class="price">${it.price}</span>` : ''}
+            </div>
             ${it.desc ? `<span class="desc">${it.desc}</span>` : ''}
           </div>
         `).join('')
