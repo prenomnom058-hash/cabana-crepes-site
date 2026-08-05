@@ -260,6 +260,27 @@
   .sub-group{margin-top:18px; font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--papaya-dark); font-weight:600;}
   .sub-group:first-of-type{margin-top:0;}
 
+  /* ---------- Avis ---------- */
+  .reviews-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .review-card{
+    background:var(--cream-card);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    padding:26px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .review-card .stars{color:var(--papaya); font-size:0.95rem; letter-spacing:2px;}
+  .review-card p{margin:0; font-size:0.95rem; line-height:1.6; flex-grow:1;}
+  .review-card .author{
+    font-family:'IBM Plex Mono',monospace; font-size:0.76rem; text-transform:uppercase;
+    letter-spacing:0.06em; color:rgba(26,38,36,0.55);
+    padding-top:12px; border-top:1px dashed var(--line);
+  }
+  .reviews-link{
+    display:inline-block; margin-top:32px;
+    font-weight:600; text-decoration:underline; color:var(--papaya-dark);
+  }
+
   /* ---------- Localisation ---------- */
   #lieu{background:var(--lake-deep); color:var(--sand);}
   #lieu .section-head p{color:rgba(242,232,213,0.72);}
@@ -385,6 +406,7 @@
     .hero-card{transform:none; margin:0 0 0 8%;}
     .menu-grid{grid-template-columns:1fr;}
     .menu-board.wide .board-img{max-width:100%; margin-left:0; margin-right:0;}
+    .reviews-grid{grid-template-columns:1fr;}
     .lieu-grid{grid-template-columns:1fr;}
     #bachata .wrap{grid-template-columns:1fr;}
     .footer-grid{grid-template-columns:1fr; gap:30px;}
@@ -404,6 +426,7 @@
     <a href="#top" class="brand"><img src="assets/logo.png" class="mark" alt="" aria-hidden="true">Cabana Crêpes</a>
     <nav class="links" id="nav-links">
       <a href="#menu">Carte</a>
+      <a href="#avis">Avis</a>
       <a href="#lieu">Nous trouver</a>
       <a href="#bachata">Bachata</a>
       <a href="#contact">Contact</a>
@@ -453,6 +476,18 @@
         <p>Composée sur place, à emporter ou à déguster sur la terrasse.</p>
       </div>
       <div class="menu-grid" id="menu-grid"><!-- rempli par MENU_DATA --></div>
+    </div>
+  </section>
+
+  <section id="avis">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Avis Google</span>
+        <h2>Ce qu'on en dit</h2>
+        <p>Une sélection d'avis laissés par nos clients sur Google.</p>
+      </div>
+      <div class="reviews-grid" id="reviews-grid"><!-- rempli par TESTIMONIALS_DATA --></div>
+      <a href="https://maps.app.goo.gl/iRJVqDGNQ7x8CeUZ7" target="_blank" rel="noopener" class="reviews-link">Voir tous les avis sur Google →</a>
     </div>
   </section>
 
@@ -533,6 +568,7 @@
         <h4>Le site</h4>
         <ul>
           <li><a href="#menu">Carte</a></li>
+          <li><a href="#avis">Avis</a></li>
           <li><a href="#lieu">Nous trouver</a></li>
           <li><a href="#bachata">Soirées bachata</a></li>
         </ul>
@@ -643,6 +679,39 @@ const HOURS_DATA = [
 ];
 const SEASON_NOTE = "Ouvert de mars à octobre";
 
+const TESTIMONIALS_DATA = [
+  {
+    author: "jev kul",
+    rating: 5,
+    text: "La glace Tiramisu, c'est de la bombe ! Fait maison, délicieux, avec la vue au bord du lac Léman. Service au top !"
+  },
+  {
+    author: "Jacen Duperrex · Local Guide",
+    rating: 5,
+    text: "Un endroit parfait pour une excellente glace artisanale. Le cadre est magnifique, la glace vraiment excellente et les crêpes bien remplies. Le personnel est très sympathique."
+  },
+  {
+    author: "Nadine R. M.",
+    rating: 5,
+    text: "J'ai été agréablement surprise ! Le service est top, l'accueil très agréable et souriant. La vue est apaisante, on profite vraiment de l'instant."
+  },
+  {
+    author: "Luke Chevalier",
+    rating: 5,
+    text: "Un choix très large de parfums, tous plus intriguants les uns que les autres. Mention spéciale pour le caramel au beurre salé et le sorbet carotte / orange / gingembre !"
+  },
+  {
+    author: "Isabelle Roig",
+    rating: 5,
+    text: "Ce sont les meilleures glaces que j'ai mangées, incroyable ! Le personnel est très avenant et sympathique."
+  },
+  {
+    author: "Véronique Monod",
+    rating: 5,
+    text: "Glacier réputé depuis des années, incontournable lors de la balade sur le quai à Morges. Grand choix de sorbets sans lait, crêpes et galettes excellentes aussi. Panorama magnifique sur le lac."
+  },
+];
+
 /* ============================================================
    Rendu — pas besoin d'y toucher
    ============================================================ */
@@ -678,6 +747,17 @@ function parseHoursRange(str){
     open: parseInt(m[1], 10) * 60 + parseInt(m[2], 10),
     close: parseInt(m[3], 10) * 60 + parseInt(m[4], 10)
   };
+}
+
+function renderTestimonials(){
+  const grid = document.getElementById('reviews-grid');
+  grid.innerHTML = TESTIMONIALS_DATA.map(r => `
+    <div class="review-card">
+      <span class="stars" aria-label="${r.rating} étoiles sur 5"><span aria-hidden="true">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span></span>
+      <p>${r.text}</p>
+      <span class="author">${r.author} · Avis Google</span>
+    </div>
+  `).join('');
 }
 
 function renderHours(){
@@ -744,6 +824,7 @@ function renderHours(){
 document.getElementById('year').textContent = new Date().getFullYear();
 renderMenu();
 renderHours();
+renderTestimonials();
 
 // Charge et lance les vidéos de la carte uniquement quand elles entrent dans le viewport
 const videoObserver = new IntersectionObserver((entries, observer) => {
