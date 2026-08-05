@@ -381,10 +381,28 @@
   }
   .bachata-card .partner .p-mark{
     width:38px;height:38px;border-radius:50%;
-    background:var(--lake-deep);
+    background:#000;
     display:flex;align-items:center;justify-content:center;
-    font-family:'Fraunces',serif; font-weight:700; font-size:0.95rem;
+    overflow:hidden;
     flex-shrink:0;
+  }
+  .bachata-card .partner .p-mark img{width:100%;height:100%;object-fit:cover;object-position:top;}
+
+  .poster-row{
+    margin-top:18px; padding-top:18px; border-top:1px dashed rgba(255,251,242,0.3);
+  }
+  .poster-row .poster-label{
+    font-family:'IBM Plex Mono',monospace; font-size:0.72rem; text-transform:uppercase;
+    letter-spacing:0.08em; color:rgba(255,251,242,0.6); display:block; margin-bottom:10px;
+  }
+  .poster-grid{display:flex; gap:12px;}
+  .poster-grid figure{margin:0; flex:1; min-width:0;}
+  .poster-grid img{
+    width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:10px;
+    border:1px solid rgba(255,251,242,0.25);
+  }
+  .poster-grid figcaption{
+    font-size:0.74rem; color:rgba(255,251,242,0.7); margin-top:6px; line-height:1.3;
   }
 
   /* ---------- Contact / footer ---------- */
@@ -574,8 +592,21 @@
         <h3>Franco Salsa, Lausanne</h3>
         <p style="margin:0; font-size:0.95rem; color:rgba(255,251,242,0.85);">Soirées organisées régulièrement à la belle saison. Dates annoncées sur nos réseaux — abonne-toi pour ne rien manquer.</p>
         <div class="partner">
-          <span class="p-mark" aria-hidden="true">FS</span>
+          <span class="p-mark"><img src="assets/franco-salsa-logo.jpg" alt="Logo Franco Salsa" loading="lazy"></span>
           <span>Franco Salsa · École &amp; soirées bachata, Lausanne</span>
+        </div>
+        <div class="poster-row">
+          <span class="poster-label">Nos dernières soirées</span>
+          <div class="poster-grid">
+            <figure>
+              <img src="assets/soiree-bachata-openair-2026.jpg" alt="Affiche Bachata Open Air à Morges avec Franco Salsa, 6 mai 2026" loading="lazy">
+              <figcaption>Bachata Open Air — 6 mai 2026</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/soiree-fete-musique-2026.jpg" alt="Affiche Fête de la Musique Morges, animation latino par Franco Salsa, 18 juin 2026" loading="lazy">
+              <figcaption>Fête de la Musique — 18 juin 2026</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </div>
@@ -687,13 +718,13 @@ const MENU_DATA = [
     items: [
       { name: "Espresso · Ristretto · Café", desc: "Intense · court · italien", price: "4.-" },
       { name: "Cappuccino", desc: "Équilibré, onctueux, lait mousseux", price: "6.-" },
-      { name: "Latte caramel salé", desc: "Lait chaud, espresso, caramel salé" },
-      { name: "Cold brew", desc: "Café infusé à froid, doux et sans amertume" },
-      { name: "Matcha latte", desc: "Matcha japonais, lait froid" },
-      { name: "Strawberry matcha latte", desc: "Fraise, matcha, lait" },
+      { name: "Latte caramel salé", desc: "Lait chaud, espresso, caramel salé", price: "6.50" },
+      { name: "Cold brew", desc: "Café infusé à froid, doux et sans amertume", price: "6.50" },
+      { name: "Matcha latte", desc: "Matcha japonais, lait froid", price: "6.50" },
+      { name: "Strawberry matcha latte", desc: "Fraise, matcha, lait", price: "7.50" },
       { name: "Affogato", desc: "Glace vanille, espresso", price: "8.-" },
     ],
-    foot: "Sirop vanille ou caramel salé, crème fouettée — sur demande."
+    foot: "Sirop vanille ou caramel salé (+1.-), crème fouettée (+1.-) — sur demande."
   },
 ];
 
