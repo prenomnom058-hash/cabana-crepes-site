@@ -481,9 +481,20 @@
     display:flex; align-items:center; gap:16px;
     margin-top:18px; padding-top:18px; border-top:1px dashed rgba(255,251,242,0.3);
   }
-  .whatsapp-cta img{width:110px; height:auto; border-radius:10px; flex-shrink:0;}
+  .whatsapp-cta .wa-icon{
+    width:52px; height:52px; border-radius:50%; flex-shrink:0;
+    background:#25D366; display:flex; align-items:center; justify-content:center;
+  }
+  .whatsapp-cta .wa-icon svg{width:28px; height:28px;}
   .whatsapp-cta strong{display:block; font-size:1rem; margin-bottom:4px;}
-  .whatsapp-cta p{margin:0; font-size:0.88rem; color:rgba(255,251,242,0.8); line-height:1.5;}
+  .whatsapp-cta p{margin:0 0 12px; font-size:0.88rem; color:rgba(255,251,242,0.8); line-height:1.5;}
+  .whatsapp-cta .wa-link{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#25D366; color:#0b3d1f; font-weight:700; font-size:0.92rem;
+    padding:9px 16px; border-radius:999px; text-decoration:none;
+    transition:filter 0.15s ease;
+  }
+  .whatsapp-cta .wa-link:hover{filter:brightness(0.94);}
 
   .poster-row{
     margin-top:18px; padding-top:18px; border-top:1px dashed rgba(255,251,242,0.3);
@@ -720,10 +731,13 @@
           <span>Franco Salsa · École &amp; soirées bachata, Lausanne</span>
         </div>
         <div class="whatsapp-cta">
-          <img src="assets/whatsapp-bachata-morges-qr.jpg" alt="QR code pour rejoindre le groupe WhatsApp Bachata Morges" loading="lazy">
+          <span class="wa-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.001 2C6.478 2 2 6.477 2 12c0 1.851.505 3.586 1.383 5.075L2 22l5.062-1.328A9.953 9.953 0 0012.001 22C17.524 22 22 17.523 22 12S17.524 2 12.001 2zm0 18.115c-1.7 0-3.28-.5-4.607-1.36l-.33-.198-3.005.788.803-2.929-.215-.302A8.086 8.086 0 013.886 12c0-4.478 3.637-8.115 8.115-8.115S20.115 7.522 20.115 12 16.479 20.115 12.001 20.115z"/></svg>
+          </span>
           <div>
             <strong>Ne rate aucune soirée</strong>
-            <p>Scanne pour rejoindre le groupe WhatsApp Bachata Morges et être averti des prochaines dates.</p>
+            <p>Rejoins le groupe WhatsApp Bachata Morges et sois averti des prochaines dates.</p>
+            <a class="wa-link" href="https://chat.whatsapp.com/JsUgPXwh5qh6Mi8cXCh5dL?s=sh&amp;p=a&amp;ilr=0" target="_blank" rel="noopener">Rejoindre le groupe</a>
           </div>
         </div>
         <div class="poster-row">
